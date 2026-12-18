@@ -892,6 +892,9 @@ mod tests {
     // to provider_failure — never panic, never wedge.
     #[test]
     fn stubbed_transport_degrades_to_provider_failure() {
+        // The dead transport is the absence of a LEZ dispatch; the scripted
+        // ensure tests install one under this lock, so hold it too.
+        let _serial = crate::lock(&crate::TEST_GLOBAL_LOCK);
         let registry = registry_id::parse(&format!("logos:local:{}", "ab".repeat(32))).unwrap();
         let provider = provider_for("logos").unwrap();
         assert!(provider.get_membership(&registry, &"11".repeat(32)).is_err());
@@ -929,6 +932,9 @@ mod tests {
     /// `InvalidArgument` here would mean the old gate survived.
     #[test]
     fn register_without_a_funding_option_gets_past_validation() {
+        // The dead transport is the absence of a LEZ dispatch; the scripted
+        // ensure tests install one under this lock, so hold it too.
+        let _serial = crate::lock(&crate::TEST_GLOBAL_LOCK);
         let registry = registry_id::parse(&format!("logos:local:{}", "ab".repeat(32))).unwrap();
         let provider = provider_for("logos").unwrap();
         let err = provider
@@ -942,6 +948,9 @@ mod tests {
     /// is ignored rather than rejected.
     #[test]
     fn register_ignores_a_stale_funding_option() {
+        // The dead transport is the absence of a LEZ dispatch; the scripted
+        // ensure tests install one under this lock, so hold it too.
+        let _serial = crate::lock(&crate::TEST_GLOBAL_LOCK);
         let registry = registry_id::parse(&format!("logos:local:{}", "ab".repeat(32))).unwrap();
         let provider = provider_for("logos").unwrap();
         let err = provider
